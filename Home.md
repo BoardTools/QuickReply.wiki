@@ -1,5 +1,10 @@
 FAQ for QuickReply Reloaded extension
 =====================================
+## Contents
+* [Administrator's Guide (common questions)](#administrators-guide-common-questions)
+* [User Guide](#user-guide)
+* [Developer's Guide](#developers-guide)
+
 ## Administrator's Guide (common questions)
 
 ### How to install the extension?
@@ -31,6 +36,7 @@ Full compatibility "out-of-the-box" is guaranteed with the extensions that are n
 * Posts Merging by rxu
 * Live Search by Alg
 * Advanced BBCode Box 3.1 by VSE
+
 If that's not right, [open an issue](https://github.com/Tatiana5/QuickReply/issues/new) and describe a problem.
 
 Compatibility with other extensions is possible after making some edits (see the question "[How to make this extension compatible with other extensions?](#how-to-make-this-extension-compatible-with-other-extensions)").
@@ -76,7 +82,7 @@ You can also change additional settings for guests: ACP -> Users and groups -> M
 ## User Guide
 
 ### What's new in this release of quick reply?
-You are still able to reply to the topics without leaving its pages.
+You are still able to reply to topics without leaving their pages.
 
 Quote messages using "quick quote".
 
@@ -91,11 +97,11 @@ Auto scroll and animation effects on topic pages can be disabled with special se
 
 In order to disable soft scroll on topic pages added by QuickReply Reloaded extension you need to disable the setting in your UCP: Board preferences -> Edit display options -> Enable soft scroll and animations when navigating the topic and after quick reply -> Select "No" -> Submit.
 
-You can also disable automatic scroll on topic pages in your UCP: Board preferences -> Edit display options -> Enable auto scroll when navigating the topic -> Select "No" -> Submit.
+You can also disable automatic scroll on topic pages in your UCP: Board preferences -> Edit display options -> Enable auto scroll when navigating the topic -> Select "No" -> Submit.  
 Please note that when this setting is disabled topic pages won't be scrolled to top after clicking on pagination links in the bottom of the topic (if the option "Do not refresh quick reply form when navigating the topic" is enabled).
 
 ### How can I disable the new method for viewing topics?
-You can disable quick load for topic pages and the feature for saving message texts and uploaded attachments in the quick reply form when navigating the topic by disabling the setting in your UCP: Board preferences -> Edit display options -> Do not refresh quick reply form when navigating the topic -> Select "No" -> Submit.
+You can disable quick load for topic pages and the feature for saving message texts and uploaded attachments in the quick reply form when navigating the topic by disabling the setting in your UCP: Board preferences -> Edit display options -> Do not refresh quick reply form when navigating the topic -> Select "No" -> Submit.  
 Note: quick load will be disabled only for pagination events.
 
 ### I wanted to disable a new setting, but I haven't found it! What to do?
@@ -105,9 +111,48 @@ Board administrator can disallow several features of the extension in the ACP se
 Click on the button "Preview". If some new posts have been submitted to the topic, they will be loaded instead of the preview.
 
 ### I've typed a reply, but I haven't finished it yet. I really need to go away. How can I save my message without submitting it?
-If you've typed a message in the quick reply form and you want to save it without a submission to the topic, look for a standard "Post Reply" button on the page, click on it and then click on the button "Save draft". This means that you can use a standard phpBB feature for saving messages as drafts.
+If you've typed a message in the quick reply form and you want to save it without a submission to the topic, look for a standard "Post Reply" button on the page, click on it and then click on the button "Save draft". This means that you can use the standard phpBB feature for saving messages as drafts.
 
 Important! The feature for saving drafts should be allowed by board administrator. If you cannot find the button "Save draft", this means that you do not have a permission to use that feature. However, your entered message won't be deleted until you close the posting page or follow any link.
+
+## Developer's Guide
+
+### How can I integrate my extension with QuickReply Reloaded?
+You can use extension's events in your extension to add new functionality and to resolve conflicts:
+* Template events
+	* Standard events for post rows in viewtopic (e.g. `viewtopic_body_postrow_post_before`) - they are the same as the events in `viewtopic_body.html` for post rows.
+	* Additional events for quick reply form:
+		* `ext_quickreply_editor_buttons_before` - for adding new buttons before other format buttons.
+		* `ext_quickreply_editor_buttons_custom_tags_before` - for adding new buttons before format buttons of custom tags.
+		* `ext_quickreply_editor_buttons_after` - for adding new buttons after other format buttons.
+
+* JavaScript events ([examples of usage](#how-to-make-this-extension-compatible-with-other-extensions))
+	* `qr_loaded` - is triggered when some posts are loaded with Ajax on the viewtopic page (*before* they are shown on the page if animation is enabled).  
+	*Is fired on*: `$('#qr_posts')`.  
+	*Parameters*: `event` - jQuery Event object, `elements` - jQuery object for the container with loaded elements.  
+	*Usage*: `$('#qr_posts').on('qr_loaded', function(event, elements) { /* The code of the function. */ });`.
+
+	* `qr_completed` - is triggered when some posts are loaded with Ajax and parsed on the viewtopic page (*after* they are shown on the page if animation is enabled).  
+	*Is fired on*: `$('#qr_posts')`.  
+	*Parameters*: `event` - jQuery Event object, `elements` - jQuery object for the container with loaded elements.  
+	*Usage*: `$('#qr_posts').on('qr_completed', function(event, elements) { /* The code of the function. */ });`.  
+	**Should be used instead of `qr_loaded` if your function works with calculated data for posts' elements (e.g. `$('.custom_post_element').width()`).**
+
+	* `ajax_submit_preview` - is triggered when a preview is loaded on the viewtopic page.  
+	*Is fired on*: `$('#qr_postform')`.  
+	*Parameter*: `event` - jQuery Event object.  
+	*Usage*: `$('#qr_postform').on('ajax_submit_preview', function(event) { /* The code of the function. */ });`.  
+	*Note*: this event can be used together with `qr_loaded` (or `qr_completed`) if your custom function modifies inner contents of posts (e.g. texts or images).
+
+	* `ajax_submit_success` - is triggered when a post was successfully submitted to the topic.  
+	*Is fired on*: `$('#qr_postform')`.  
+	*Parameter*: `event` - jQuery Event object.  
+	*Usage*: `$('#qr_postform').on('ajax_submit_success', function(event) { /* The code of the function. */ });`.
+
+	* `qr_insert_before` - is triggered before some posts will be inserted to the topic if soft scroll if disabled in settings (this event is not triggered when full posts container is being updated).  
+	*Is fired on*: `$('#qr_posts')`.  
+	*Parameter*: `event` - jQuery Event object.  
+	*Usage*: `$('#qr_posts').on('qr_insert_before', function(event) { /* The code of the function. */ });`.
 
 *************************************
 The FAQ may be updated in the future.
