@@ -74,6 +74,21 @@ FUNCTION_NAME should be unique.
 
 **_You may need to replace `$` to `elements.find` in function's body for the code working with inner elements of posts._**
 
+### What styles are supported?
+Support for prosilver, PBWoW 3 and PBTech as well as for the most of other prosilver-based styles is implemented in the core of the extension and is provided "out of the box".
+However, some other prosilver-based styles may need adjustments in order to make the extension work correctly.
+If your style modifies post rows in `viewtopic_body.html` of prosilver style, do the following.
+
+**Copy** the extension's file `ext/tatiana5/quickreply/styles/prosilver/template/quickreply_template.html` to `ext/tatiana5/quickreply/styles/YOUR_STYLE/template/quickreply_template.html` where YOUR_STYLE is the name of your style.
+
+**Open** `BOARD_ROOT/styles/YOUR_STYLE/template/viewtopic_body.html` where BOARD_ROOT is the root directory of your board (where `ext/` and other directories are located).
+
+**Copy** the whole block between `<!-- BEGIN postrow -->` and `<!-- END postrow -->` and replace the similar block in `ext/tatiana5/quickreply/styles/YOUR_STYLE/template/quickreply_template.html` with the copied one.
+
+Don't forget to clear the cache.
+
+This action is required *at least*. If the extension doesn't work correctly after the edits above, contact the author of your style.
+
 ### Can I enable/set up quick reply for guests?
 Yes, it is possible when the corresponding setting is enabled. Note that guests will be able to use quick reply only in forums where they have the permission to post replies (quick reply should be enabled in those forums).
 
