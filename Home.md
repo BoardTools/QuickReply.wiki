@@ -7,6 +7,19 @@ FAQ for QuickReply Reloaded extension
 
 ## Administrator's Guide (common questions)
 
+### What do I need to do before installation?
+Note: this information is important!
+
+1. At first it is recommended that you install the extension on a test copy of your board.
+2. Make sure that other extensions that you use are compatible with QuickReply Reloaded (see the question "[How to make this extension compatible with other extensions?](#how-to-make-this-extension-compatible-with-other-extensions)" for information about resolving conflicts).  
+**NOTE**: *you will need to adjust the code of your counters (statistics) and ads if they are used in your board's topics*.
+3. Make sure that all styles that you use are compatible with QuickReply Reloaded (see the question "[What styles are supported?](#what-styles-are-supported)").  
+**NOTE**: *if your style is not supported, contact the author of the style*.
+4. Resolve the conflicts (contact the authors of your extensions/styles if needed).
+5. Install the edits and the extension on your live board.
+
+**NOTE**: standard quick reply should be enabled in forums where you want to use main features of QuickReply Reloaded. You can quickly enable quick reply in all forums by navigating in your ACP to General -> Board configuration -> Board features -> Allow quick reply -> Choose "Yes" -> Submit and enable quick reply in all forums. 
+
 ### How to install the extension?
 The extension should be installed in the directory `/ext/tatiana5/quickreply`.  
 The simplest way to install or update the extension is by using [Upload Extensions](https://github.com/BoardTools/upload).
@@ -140,6 +153,9 @@ You can use extension's events in your extension to add new functionality and to
 		* `ext_quickreply_editor_buttons_before` - for adding new buttons before other format buttons.
 		* `ext_quickreply_editor_buttons_custom_tags_before` - for adding new buttons before format buttons of custom tags.
 		* `ext_quickreply_editor_buttons_after` - for adding new buttons after other format buttons.
+		* `ext_quickreply_transform_text_buttons_after` - for adding new code after transform text buttons block.
+		* `ext_quickreply_smiley_box_prepend` - for adding new code at the beginning of the smiley box.
+		* `ext_quickreply_smiley_box_append` - for adding new code at the end of the smiley box.
 
 * JavaScript events ([examples of usage](#how-to-make-this-extension-compatible-with-other-extensions))
 	* `qr_loaded` - is triggered when some posts are loaded with Ajax on the viewtopic page (*before* they are shown on the page if animation is enabled).  
