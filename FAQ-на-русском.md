@@ -100,7 +100,7 @@ FUNCTION_NAME нужно придумать уникальным.
 
 **Откройте** `КОРЕНЬ_КОНФЕРЕНЦИИ/styles/ВАШ_СТИЛЬ/template/viewtopic_body.html`, где КОРЕНЬ_КОНФЕРЕНЦИИ - корневая директория вашей конференции (где расположены директория `ext/` и другие директории).
 
-**Скопируйте** целиком блок кода между `<!-- BEGIN postrow -->` и `<!-- END postrow -->` и замените этим блоком аналогичный блок в файле `ext/tatiana5/quickreply/styles/YOUR_STYLE/template/quickreply_template.html`.
+**Скопируйте** целиком блок кода между `<!-- BEGIN postrow -->` и `<!-- END postrow -->` и замените этим блоком аналогичный блок в файле `ext/tatiana5/quickreply/styles/ВАШ_СТИЛЬ/template/quickreply_template.html`.
 
 Не забудьте очистить кэш.
 
