@@ -185,7 +185,7 @@ You can use extension's events in your extension to add new functionality and to
 	*Parameter*: `event` - jQuery Event object.  
 	*Usage*: `$('#qr_postform').on('qr_captcha_refreshed', function(event) { /* The code of the function. */ });`.
 
-	* `qr_insert_before` - is triggered before some posts will be inserted to the topic if soft scroll if disabled in settings (this event is not triggered when full posts container is being updated).  
+	* `qr_insert_before` - is triggered before some posts will be inserted to the topic if soft scroll is disabled in settings (this event is not triggered when full posts container is being updated).  
 	*Is fired on*: `$('#qr_posts')`.  
 	*Parameter*: `event` - jQuery Event object.  
 	*Usage*: `$('#qr_posts').on('qr_insert_before', function(event) { /* The code of the function. */ });`.
