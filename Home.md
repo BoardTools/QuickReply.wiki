@@ -21,7 +21,7 @@ Note: this information is important!
 **NOTE**: standard quick reply should be enabled in forums where you want to use main features of QuickReply Reloaded. You can quickly enable quick reply in all forums by navigating in your ACP to General -> Board configuration -> Board features -> Allow quick reply -> Choose "Yes" -> Submit and enable quick reply in all forums. 
 
 ### How to install the extension?
-The extension should be installed in the directory `/ext/tatiana5/quickreply`.  
+The extension should be installed in the directory `/ext/boardtools/quickreply`.  
 The simplest way to install or update the extension is by using [Upload Extensions](https://github.com/BoardTools/upload).
 
 ### I have already installed the extension QuickReply. Will my data be saved after the update?
@@ -50,7 +50,7 @@ Full compatibility "out-of-the-box" is guaranteed with the extensions that are n
 * Live Search by Alg
 * Advanced BBCode Box 3.1 by VSE
 
-If that's not right, [open an issue](https://github.com/Tatiana5/QuickReply/issues/new) and describe a problem.
+If that's not right, [open an issue](https://github.com/BoardTools/QuickReply/issues/new) and describe a problem.
 
 Compatibility with other extensions is possible after making some edits (see the question "[How to make this extension compatible with other extensions?](#how-to-make-this-extension-compatible-with-other-extensions)").
 
@@ -92,11 +92,11 @@ Support for prosilver, PBWoW 3 and PBTech as well as for the most of other prosi
 However, some other prosilver-based styles may need adjustments in order to make the extension work correctly.
 If your style modifies post rows in `viewtopic_body.html` of prosilver style, do the following.
 
-**Copy** the extension's file `ext/tatiana5/quickreply/styles/prosilver/template/quickreply_template.html` to `ext/tatiana5/quickreply/styles/YOUR_STYLE/template/quickreply_template.html` where YOUR_STYLE is the name of your style.
+**Copy** the extension's file `ext/boardtools/quickreply/styles/prosilver/template/quickreply_template.html` to `ext/boardtools/quickreply/styles/YOUR_STYLE/template/quickreply_template.html` where YOUR_STYLE is the name of your style.
 
 **Open** `BOARD_ROOT/styles/YOUR_STYLE/template/viewtopic_body.html` where BOARD_ROOT is the root directory of your board (where `ext/` and other directories are located).
 
-**Copy** the whole block between `<!-- BEGIN postrow -->` and `<!-- END postrow -->` and replace the similar block in `ext/tatiana5/quickreply/styles/YOUR_STYLE/template/quickreply_template.html` with the copied one.
+**Copy** the whole block between `<!-- BEGIN postrow -->` and `<!-- END postrow -->` and replace the similar block in `ext/boardtools/quickreply/styles/YOUR_STYLE/template/quickreply_template.html` with the copied one.
 
 Don't forget to clear the cache.
 
